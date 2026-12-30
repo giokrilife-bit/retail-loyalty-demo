@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GiOKri Intelligence – Retail Loyalty DEMO V1.5</title>
+<title>GiOKri Intelligence – Retail Loyalty DEMO V1.6</title>
 <style>
 :root{--ink:#172e29;--green:#204d3d;--deep:#153b30;--muted:#60716b;--gold:#e8c879;--line:#e1e7e3;--bg:#f4f6f3;--white:#fff}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d5ab45;outline-offset:3px}.shell{max-width:1320px;padding:0 30px;margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px;padding-bottom:15px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.4px}.mark{width:37px;height:37px;background:var(--deep);color:var(--gold);border-radius:11px;display:grid;place-items:center;font-size:19px;font-weight:900}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:650}.nav-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tag{border-radius:999px;background:#f8eed7;color:#785b20;padding:5px 11px;font-size:11px;font-weight:800;letter-spacing:.7px}.outline{border:1px solid #bdcbc4;background:white;color:var(--green);border-radius:9px;padding:8px 13px;font-size:13px;font-weight:700}
@@ -66,9 +66,20 @@ main{padding-top:24px;padding-bottom:30px}.hero{display:grid;grid-template-colum
 .journey-card p{margin:0;font-size:12px;line-height:1.5}
 .journey-note{border-top:1px solid #e5e9e4;padding-top:10px;margin-top:8px}
 @media(max-width:630px){.journey{padding:14px}.journey-head{margin-bottom:14px}.journey-track{grid-auto-columns:minmax(158px,55%);gap:22px}.journey-card{padding:0}.journey-card:not(:last-child)::after{right:-17px}.journey-card:not(:last-child)::before{right:-15px}.journey-card p{font-size:13px}}
+
+.join-section{scroll-margin-top:95px;margin:20px 0 0;background:var(--deep);color:#fff;border-radius:18px;padding:24px 28px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+.join-copy h2{margin:0 0 8px;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.7px;line-height:1.18}
+.join-copy p{margin:0;color:#d9e7df;font-size:14px;max-width:530px;line-height:1.5}
+.join-actions{min-width:0}.join-btn{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#e8c879;color:#173c30;text-decoration:none;padding:13px 15px;border-radius:9px;font-weight:800;font-size:15px}
+.join-btn:hover{background:#f1d991}.join-btn:focus-visible{outline:3px solid white;outline-offset:3px}
+.join-email{font-size:11.5px;line-height:1.45;color:#d8e6df;margin:8px 0 12px}.join-email a{color:#fff;white-space:normal;overflow-wrap:anywhere}
+.join-app{border-top:1px solid #547468;padding-top:10px;display:flex;flex-direction:column;gap:2px}.join-app strong{font-size:13px}.join-app span{font-size:12px;color:#d8e6df}
+.join-nav{font-size:13px;font-weight:750;color:#193d32;text-decoration:none;white-space:nowrap;padding:8px 10px;border-radius:8px;border:1px solid #d5e0d9}.join-nav:hover{background:#eef4ee}
+@media(max-width:850px){.join-section{grid-template-columns:1fr;padding:20px;gap:16px}}
+@media(max-width:630px){.join-nav{font-size:12px;padding:7px}.join-section{scroll-margin-top:150px}.join-copy p{font-size:13px}}
 </style></head>
 <body>
-<header><div class="shell nav"><div class="brand"><div class="mark" aria-hidden="true">Gi</div><div>GiOKri Intelligence<small>Retail &amp; Territory Loyalty</small></div></div><div class="nav-right"><span class="tag">DEMO V1.5 · DATI SIMULATI</span><button class="outline" id="reset">Ricomincia demo</button></div></div></header>
+<header><div class="shell nav"><div class="brand"><div class="mark" aria-hidden="true">Gi</div><div>GiOKri Intelligence<small>Retail &amp; Territory Loyalty</small></div></div><div class="nav-right"><span class="tag">DEMO V1.6 · DATI SIMULATI</span><a class="join-nav" href="#adesione">Richiedi adesione</a><button class="outline" id="reset">Ricomincia demo</button></div></div></header>
 <main class="shell">
 <section class="hero"><div class="hero-copy"><div class="eyebrow">RETAIL LOYALTY</div><h1>Conoscere il cliente.<br>Sviluppare il commercio.</h1><p>Dalla Card digitale alla conoscenza dei comportamenti d’acquisto, in una rete di negozi e servizi.</p></div><div class="hero-photo" role="img" aria-label="Cliente ed esercente in un negozio"></div></section>
 <section class="journey" aria-labelledby="journey-title">
@@ -141,6 +152,13 @@ main{padding-top:24px;padding-bottom:30px}.hero{display:grid;grid-template-colum
 <div class="detail-grid"><article class="panel"><h3 class="detail-title">Dove si acquista</h3><p class="detail-sub">Valore registrato per attività commerciale</p><div id="bars"></div><p class="chart-reading" id="chartReading"></p></article><article class="panel"><h3 class="detail-title">Ultimi acquisti</h3><p class="detail-sub">Operazioni registrate nella rete</p><ul class="activity" id="activity"></ul></article></div>
 <div class="professional"><div><strong>Roadmap Professional</strong><div class="levels"><span class="level">Basic</span><span class="level silver">Silver</span><span class="level gold">Gold</span><span class="level platinum">Platinum</span></div></div><p>Doppio indice IPT/IFN in simulazione: CRM e visibilità degli status da validare per l’uso reale. Nessun vantaggio legato allo status è attivo nella demo.</p></div>
 <p class="note">Dati interamente simulati. Il valore registrato non rappresenta fatturato incrementale. La demo non accede ad account, database o fotocamera e non conserva dati reali.</p>
+</section>
+<section class="join-section" id="adesione" aria-labelledby="join-title">
+<div class="join-copy"><h2 id="join-title">Vuoi aderire a Retail Loyalty?</h2>
+<p>Per negozi, Centri Commerciali, distretti e reti territoriali. Richiedi un contatto per valutare insieme la partecipazione e la configurazione del programma.</p></div>
+<div class="join-actions"><a class="join-btn" href="mailto:giokrilife@gmail.com?subject=GiOKri%20Intelligence%20%E2%80%93%20Richiesta%20di%20adesione%20Retail%20Loyalty&amp;body=Buongiorno%2C%0Asono%20interessato/a%20a%20conoscere%20il%20progetto%20Retail%20Loyalty.%0A%0AAttivit%C3%A0%20/%20organizzazione%3A%20%0AComune%3A%20%0ARecapito%20per%20essere%20ricontattato/a%3A%20%0A%0AGradirei%20maggiori%20informazioni%20sulle%20modalit%C3%A0%20di%20partecipazione.%0AGrazie.">Richiedi adesione <span aria-hidden="true">→</span></a>
+<p class="join-email">La richiesta apre una mail da inviare a <a href="mailto:giokrilife@gmail.com">giokrilife@gmail.com</a>. Non è un'adesione automatica.</p>
+<div class="join-app"><strong>APP negoziante</strong><span>Accesso operativo riservato agli esercenti abilitati dopo il collaudo.</span></div></div>
 </section>
 </main>
 <script>
